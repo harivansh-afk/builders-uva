@@ -2,6 +2,17 @@
 
 - intro
 
+replicated 6 years where he was a sr product manager. worked across eng/fde
+platform eng and lead at aspiration 
+hes worked on on prep kube deploymnets for many years
+
+before starting humnalayer in 2024 with YC
+he coined the term context engineering and has shaped how we view ai engineering today
+
+super excited to introduce him today
+
+he recently got acq by factory
+
 dex, ill let zave start with some introductory questions
 about what you have done in the past, your previous work at NASA and replicated
 
