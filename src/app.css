@@ -32,7 +32,7 @@
   --lede: clamp(29px, 2.47vw, 36px);
   --measure: 32ch;
 }
-/* dark: toggled from the mark on home (see lib/theme.svelte.js) */
+/* dark: toggled from "independent" on home (see lib/theme.svelte.js) */
 :root[data-theme="dark"] {
   --bg: #000000;
   --fg: #ecebe6;

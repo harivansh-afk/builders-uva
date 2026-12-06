@@ -1,4 +1,4 @@
-// Light by default; the mark on home switches to dark and back. The choice is
+// Light by default; "independent" on home switches to dark and back. The choice is
 // kept so it holds across pages and visits. index.html applies it before the
 // first paint.
 const root = document.documentElement

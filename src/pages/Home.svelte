@@ -6,6 +6,7 @@
 
 <script>
   import Ascii from '../lib/Ascii.svelte'
+  import { theme, toggleTheme } from '../lib/theme.svelte.js'
 
   // The line surfaces first, then the hands reach in from their corners.
   const first = !played
@@ -33,7 +34,7 @@
 </div>
 
 <div class="pool" aria-hidden="true"></div>
-<p class="line" class:entering={first} style:--line="{LINE}ms">a culture of <em>independent</em> creation</p>
+<p class="line" class:entering={first} style:--line="{LINE}ms">a culture of <button type="button" onclick={toggleTheme} aria-label={theme.dark ? 'Switch to light mode' : 'Switch to dark mode'}>independent</button> creation</p>
 
 <style>
   .backdrop {
@@ -70,11 +71,19 @@
   .entering { animation: surface 1.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
   @keyframes surface { from { opacity: 0; filter: blur(4px); } }
   /* the rule sits just under the baseline, and draws in once the hands land */
-  em {
-    font-style: normal;
+  button {
+    padding: 0;
+    border: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    cursor: pointer;
     background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.08em) / 100% 1px no-repeat;
+    transition: color 0.15s ease;
   }
-  .entering em { animation: underline 0.7s cubic-bezier(0.65, 0, 0.35, 1) var(--line) both; }
+  button:hover { color: var(--fg); }
+  button:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
+  .entering button { animation: underline 0.7s cubic-bezier(0.65, 0, 0.35, 1) var(--line) both; }
   @keyframes underline { from { background-size: 0% 1px; } }
-  @media (prefers-reduced-motion: reduce) { .entering, .entering em { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .entering, .entering button { animation: none; } }
 </style>
