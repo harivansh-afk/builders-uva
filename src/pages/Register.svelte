@@ -15,7 +15,6 @@
   let status = $state('idle')
   let error = $state('')
 
-  // this browser already registered: show the confirmation instead of the form
   $effect(() => { if (event && localStorage.getItem(`registered:${slug}`)) navigate(confirmation, { replace: true }) })
 
   async function submit(e) {
@@ -42,7 +41,7 @@
   <header>
     {#if event}
       <h1 class="lede">{event.name}{#if event.tag}<span class="tag">, {event.tag}</span>{/if}</h1>
-      <p class="details">{longDate(event.date)}{#if !event.detailsAfterRegistration}{#if event.time}, {event.time}{/if}{#if event.location}, {event.location}{/if}{/if}{#if event.format}, {event.format}{/if}</p>
+      <p class="meta details">{longDate(event.date)}{#if !event.detailsAfterRegistration}{#if event.time}, {event.time}{/if}{#if event.location}, {event.location}{/if}{/if}{#if event.format}, {event.format}{/if}</p>
     {:else}
       <h1 class="lede">Event not found.</h1>
     {/if}
@@ -60,44 +59,28 @@
       </Field>
       <input class="hp" name="company" bind:value={hp} tabindex="-1" autocomplete="off" aria-hidden="true" />
       <div class="actions">
-        <button disabled={status === 'sending'}>{status === 'sending' ? 'Registering…' : 'Register'}</button>
+        <button class="ink" disabled={status === 'sending'}>{status === 'sending' ? 'Registering…' : 'Register'}</button>
         {#if error}<p class="error" role="alert">{error}</p>{/if}
       </div>
     </form>
   {:else}
     {#if event}<p>Registration is closed for this event.</p>{/if}
-    <a class="back" href="/events">All events</a>
+    <a class="back" href="/events"><svg viewBox="0 0 3 5" aria-hidden="true"><circle cx="2.5" cy="0.5" r="0.36"/><circle cx="1.5" cy="1.5" r="0.36"/><circle cx="0.5" cy="2.5" r="0.36"/><circle cx="1.5" cy="3.5" r="0.36"/><circle cx="2.5" cy="4.5" r="0.36"/></svg> events</a>
   {/if}
 </div>
 
 <style>
   .registration { display: grid; gap: var(--s5); }
   .lede { max-width: 30ch; }
-  .details { margin-top: var(--s3); color: var(--muted); }
+  .details { margin-top: var(--s3); }
+  .ink { font-size: 20px; }
   form :global(.field:first-child) { padding-top: 0; }
-  input, textarea { width: 100%; max-width: 560px; padding: 10px 0 12px; border: 0; border-bottom: 1px solid var(--hair); border-radius: 0; background: transparent; color: var(--fg); font: inherit; font-size: 21px; }
+  input, textarea { width: 100%; max-width: 560px; padding: 10px 0 12px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--fg); font: inherit; font-size: 21px; }
   textarea { resize: vertical; line-height: 1.6; }
   input:focus, textarea:focus { outline: none; border-color: var(--fg); }
-  input::placeholder, textarea::placeholder { color: var(--muted); }
+  input::placeholder, textarea::placeholder { color: var(--faint); }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   .actions { display: grid; justify-items: start; gap: var(--s3); padding-top: var(--s3); }
-  /* plain links and the submit button: underlined, brighter on hover */
-  button, .back {
-    padding: 0;
-    background: none;
-    border: 0;
-    color: var(--muted);
-    font: inherit;
-    font-size: 20px;
-    text-decoration: underline;
-    text-decoration-color: var(--dim);
-    text-underline-offset: 0.2em;
-    cursor: pointer;
-    transition: color 0.15s ease, text-decoration-color 0.15s ease;
-  }
-  button:hover, .back:hover { color: var(--fg); text-decoration-color: currentColor; }
-  button:disabled { opacity: 0.6; cursor: default; }
-  .error { color: var(--error); }
-  .back { justify-self: start; }
+  .error { color: var(--red); }
   @media (max-width: 899px) { .registration { gap: var(--s4); } }
 </style>

@@ -5,6 +5,7 @@
   import Registered from './pages/Registered.svelte'
   import Admin from './pages/Admin.svelte'
   import Footer from './lib/Footer.svelte'
+  import Mark from './lib/Mark.svelte'
   import Events from './pages/Events.svelte'
   import Cohorts from './pages/Cohorts.svelte'
   import Apply from './pages/Apply.svelte'
@@ -34,9 +35,8 @@
   $effect(() => { document.title = page.title })
 </script>
 
-<a class="mark" href="/" aria-label="builders@uva home">*<span class="b">b</span></a>
+{#if page.name !== 'home'}<Mark />{/if}
 
-<!-- the footer sits at the bottom of the window, or below the content when it runs longer -->
 <div class="shell">
   {#if page.name === 'home'}
     <main class="home"><Home /></main>
@@ -61,8 +61,8 @@
           <Admin />
         {:else}
           <div class="missing">
-            <p class="eyebrow">404</p>
-            <p class="lede">Nothing here. <a class="back" href="/">Go home.</a></p>
+            <p class="label">404</p>
+            <p class="lede">Nothing here. <a class="ink" href="/">Go home.</a></p>
           </div>
         {/if}
       {/key}
@@ -72,33 +72,12 @@
 </div>
 
 <style>
-  /* top-left, scrolling away with the page. Set as text rather than
-     public/mark.svg so it gets Berkeley Mono at a light weight: the b slanted
-     12°, the pair set 28 of 60 units apart rather than the face's 36. */
-  .mark {
-    position: absolute;
-    z-index: 2;
-    /* the glyphs sit 3px inside the box: this lands their ink 22px from the
-       top and left, the footer text's distance from the right and bottom */
-    top: max(19px, env(safe-area-inset-top));
-    left: max(19px, env(safe-area-inset-left));
-    font-family: var(--mono);
-    font-size: 31px;
-    font-weight: 300;
-    line-height: 1;
-    letter-spacing: -0.13em;
-    transition: opacity 0.15s ease;
-  }
-  .mark .b { display: inline-block; transform: skewX(-12deg); }
-  .mark:hover { opacity: 0.7; }
   .shell {
     display: grid;
     grid-template-rows: 1fr auto;
     min-height: 100dvh;
   }
   .home { display: grid; place-items: center; padding: 0 var(--gutter); }
-  /* every page sits in the middle of the window; one that runs longer than
-     the window just starts at the top */
   .page {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -108,6 +87,5 @@
     padding: var(--top) var(--gutter);
   }
   .missing { display: grid; gap: var(--s4); }
-  .back { border-bottom: 1px solid var(--dim); }
   .admin-page { width: min(1600px, 100%); }
 </style>

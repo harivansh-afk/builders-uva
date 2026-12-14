@@ -1,51 +1,89 @@
 @font-face {
+  font-family: "Suisse Intl";
+  src: url("/fonts/SuisseIntl-Light.woff2") format("woff2");
+  font-weight: 300 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("/fonts/SuisseIntl-LightItalic.woff2") format("woff2");
+  font-weight: 300 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("/fonts/SuisseIntl-Medium.woff2") format("woff2");
+  font-weight: 500 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Suisse Intl";
+  src: url("/fonts/SuisseIntl-MediumItalic.woff2") format("woff2");
+  font-weight: 500 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Berkeley Mono";
   src: url("/fonts/BerkeleyMono-Variable.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 
-:root {
-  --bg: #f6f4ef;
-  --fg: #141413;
-  --soft: #45443f;   /* secondary copy that still has to be read */
-  --muted: #6c6b66;  /* metadata: dates, tags, roles */
-  --dim: #a3a19b;    /* numerals and decoration */
-  --hair: #dedbd4;
-  --error: #a8423a;
-  --ok: #3d7a3f;
-  --wash: rgba(20, 20, 19, 0.07); /* the faint fill behind ink links */
-  --sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  --mono: "Berkeley Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --gutter: clamp(20px, 3.4vw, 48px);
-  /* where the first label on any page sits, measured from the top */
-  --top: 96px;
+@font-face {
+  font-family: "Departure Mono";
+  src: url("/fonts/DepartureMono-Regular.woff2") format("woff2");
+  font-display: swap;
+}
 
-  /* spacing scale: every vertical gap on the site is one of these */
+:root {
+  --bg: #f8f7f3;
+  --fg: #161614;
+  --muted: #52504a;
+  --faint: #67655e;
+  --fill: color-mix(in srgb, var(--fg) 6%, transparent);
+  --line: color-mix(in srgb, var(--muted) 26%, transparent);
+  --red: #a9443c;
+  --blue: #3f6274;
+  --amber: #8a6c1c;
+  --ok: #3d7a3f;
+  --sans: "Suisse Intl", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "Berkeley Mono", ui-monospace, monospace;
+  --pixel: "Departure Mono", "Berkeley Mono", ui-monospace, monospace;
+  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.95rem);
+  --text-mark: clamp(1.25rem, 1.15rem + 0.5vw, 1.7rem);
+  --dot-size: clamp(0.75rem, 0.68rem + 0.3vw, 0.95rem);
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --gutter: clamp(20px, 3.4vw, 48px);
+  --top: 96px;
   --s3: 24px;
   --s4: 40px;
   --s5: 64px;
   --s6: 104px;
   --s7: 160px;
-
-  /* lede type: 22–28px across desktop widths */
   --lede: clamp(29px, 2.47vw, 36px);
   --measure: 32ch;
 }
-/* dark: toggled from "independent" on home (see lib/theme.svelte.js) */
+
 :root[data-theme="dark"] {
-  --bg: #000000;
-  --fg: #ecebe6;
-  --soft: #c2c0b9;
-  --muted: #8f8d87;
-  --dim: #5f5e59;
-  --hair: #2e2d2a;
-  --error: #d9776d;
+  --bg: #0d0d0b;
+  --fg: #f3f3ee;
+  --muted: #aba89f;
+  --faint: #84827a;
+  --fill: color-mix(in srgb, var(--fg) 7%, transparent);
+  --line: color-mix(in srgb, var(--muted) 30%, transparent);
+  --red: #cf8078;
+  --blue: #8daab9;
+  --amber: #c5ae6a;
   --ok: #7cb87e;
-  --wash: rgba(236, 235, 230, 0.1);
   color-scheme: dark;
 }
-/* one-column widths: scale the lede with the viewport, let it use the line */
+
 @media (max-width: 899px) {
   :root {
     --lede: clamp(26px, 4.16vw + 10px, 36px);
@@ -74,27 +112,53 @@ body {
   color: var(--fg);
   font-family: var(--sans);
   font-size: 21px;
-  line-height: 1.5;
+  line-height: 1.45;
+  letter-spacing: 0.005em;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
-a { color: inherit; text-decoration: none; }
-a:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
+a { color: inherit; text-decoration: none; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 img { display: block; }
 p, h1, h2, h3, ol, ul { margin: 0; }
+h1, h2, h3 { font-weight: 400; }
+strong, b { font-weight: 500; }
 
-/* section labels */
-.eyebrow {
+.label {
+  position: relative;
   display: flex;
-  align-items: baseline;
-  gap: 14px;
-  font-family: var(--mono);
-  font-size: 21px;
-  font-weight: 500;
+  align-items: center;
+  font-family: var(--pixel);
+  font-size: var(--text-xs);
   line-height: 1;
-  letter-spacing: 0.16em;
   text-transform: uppercase;
+  letter-spacing: 0.03em;
   color: var(--muted);
+}
+.label::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + 0.6rem);
+  top: 50%;
+  translate: 0 -55%;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  background: var(--dot, var(--faint));
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Cpath d='M0 0h4v4H0zM5 0h4v4H5zM0 5h4v4H0zM5 5h4v4H5z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+}
+.label-red { --dot: var(--red); }
+.label-blue { --dot: var(--blue); }
+.label-amber { --dot: var(--amber); }
+@media (max-width: 40rem) {
+  .label::before { position: static; flex: none; translate: 0 -0.05em; margin-right: 0.55rem; }
+}
+
+.fig {
+  font-family: var(--pixel);
+  font-size: var(--text-xs);
+  letter-spacing: 0.03em;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .lede {
@@ -105,29 +169,50 @@ p, h1, h2, h3, ol, ul { margin: 0; }
   text-wrap: pretty;
 }
 
-/* links in running text, after hari.cafe: a faint fill that inverts on hover */
-a.ink {
+.ink {
+  padding: 0 0.15rem;
+  border: 0;
+  background: var(--fill);
+  color: var(--fg);
+  font: inherit;
   cursor: pointer;
-  background: var(--wash);
-  padding: 0 0.18em;
-  margin: 0 -0.06em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
 }
-a.ink:is(:hover, :focus-visible) { background: var(--fg); color: var(--bg); }
+.ink:is(:hover, :focus-visible) { background: var(--fg); color: var(--bg); }
+.ink:disabled { opacity: 0.6; cursor: default; background: var(--fill); color: var(--fg); }
 
 .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
-  margin: -1px;
-  border: 0;
   overflow: hidden;
-  clip: rect(0 0 0 0);
   clip-path: inset(50%);
   white-space: nowrap;
 }
 
-/* Speaker credential after a name: the same type, muted. */
-.tag { color: var(--muted); }
+.tag { color: var(--faint); }
+
+.meta {
+  font-family: var(--pixel);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--pixel);
+  font-size: var(--text-xs);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.back:is(:hover, :focus-visible) { color: var(--fg); }
+.back svg { width: 0.345em; height: 0.575em; fill: currentColor; overflow: visible; }

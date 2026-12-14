@@ -62,18 +62,18 @@
     // Measure only once the mono face is in, otherwise the scale comes from a
     // fallback font and the hands land in the wrong place.
     const ro = new ResizeObserver(build)
-    const ready = document.fonts ? document.fonts.ready : Promise.resolve()
+    const ready = document.fonts.load('8px "Berkeley Mono"')
     ready.then(() => {
       if (enter || origin === null) origin = performance.now() + (enter ? delay : 0)
       entering = Boolean(enter) && !reduce
       ro.observe(wrap)
       build()
     })
-    document.fonts?.addEventListener('loadingdone', fit)
+    document.fonts.addEventListener('loadingdone', fit)
     return () => {
       cancelAnimationFrame(raf)
       ro.disconnect()
-      document.fonts?.removeEventListener('loadingdone', fit)
+      document.fonts.removeEventListener('loadingdone', fit)
     }
   })
 </script>
@@ -104,6 +104,7 @@
     font-family: var(--mono);
     font-size: 8px;
     line-height: 1.08;
+    letter-spacing: 0;
     white-space: pre;
     color: var(--fg);
     opacity: 0.86;

@@ -5,14 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>builders@uva</title>
     <meta name="description" content="A culture of independent creation." />
-    <meta name="theme-color" content="#f6f4ef" />
+    <meta name="theme-color" content="#f8f7f3" />
     <meta name="color-scheme" content="light dark" />
-    <!-- before first paint, so a dark visit never flashes light -->
     <script>
       try {
         if (localStorage.getItem('theme') === 'dark') {
           document.documentElement.dataset.theme = 'dark'
-          document.querySelector('meta[name=theme-color]').content = '#000000'
+          document.querySelector('meta[name=theme-color]').content = '#0d0d0b'
         }
       } catch {}
     </script>
@@ -30,9 +29,9 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/SuisseIntl-Light.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/BerkeleyMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <div id="app"></div>

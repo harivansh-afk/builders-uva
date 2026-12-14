@@ -1,12 +1,10 @@
 <script>
   import Logos from './Logos.svelte'
-  // the logo strip shows on home only
   let { logos = false } = $props()
   const year = new Date().getFullYear()
 </script>
 
 <footer class="foot">
-  <!-- the logos run exactly as wide as the links row beneath them -->
   <div class="col">
     {#if logos}<Logos />{/if}
     <nav class="links" aria-label="Site">
@@ -27,45 +25,42 @@
 
 <style>
   .foot {
-    position: relative; /* above the hands on home */
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
     align-items: center;
     gap: 12px 24px;
-    /* the same distance from the right edge as from the bottom */
     padding: 20px max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom));
-    font-size: 20px; /* the size of the site's other small text: meta, Register */
+    font-family: var(--pixel);
+    font-size: var(--text-xs);
     line-height: 1;
-    color: var(--muted);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--faint);
   }
   .col { display: grid; gap: 14px; min-width: 0; }
-  /* on a narrow screen the links wrap whole, right-aligned, never mid-link */
-  /* the rule spans only the footer's own content, not the page, with the
-     same room above the row as below it */
   .links {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
+    align-items: center;
     gap: 10px 20px;
     padding-top: 20px;
-    border-top: 1px solid var(--hair);
+    border-top: 1px solid var(--line);
   }
   .links > * { white-space: nowrap; }
   .social {
     display: flex;
     gap: 14px;
     padding-left: 20px;
-    border-left: 1px solid var(--hair);
+    border-left: 1px solid var(--line);
   }
-  svg { display: block; width: 1em; height: 1em; }
-  /* phones: one line only. Where the whole row doesn't fit, the copyright
-     goes and the links and icons stay. */
+  svg { display: block; width: 1.1em; height: 1.1em; }
   @media (max-width: 599px) {
-    .foot { font-size: 17px; container-type: inline-size; }
+    .foot { container-type: inline-size; }
     .links { gap: 10px 16px; }
   }
   @container (max-width: 339px) { .copy { display: none; } }
-  a { transition: color 0.15s ease; }
-  a:hover { color: var(--fg); }
+  a:is(:hover, :focus-visible) { color: var(--fg); }
 </style>

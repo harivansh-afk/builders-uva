@@ -38,7 +38,7 @@
     {/if}
   </header>
   {#if status === 'done'}
-    <a class="back" href="/events">Events</a>
+    <a class="back" href="/events"><svg viewBox="0 0 3 5" aria-hidden="true"><circle cx="2.5" cy="0.5" r="0.36"/><circle cx="1.5" cy="1.5" r="0.36"/><circle cx="0.5" cy="2.5" r="0.36"/><circle cx="1.5" cy="3.5" r="0.36"/><circle cx="2.5" cy="4.5" r="0.36"/></svg> events</a>
   {:else}
     <form onsubmit={submit} novalidate>
       <Field q="Full name" id="full-name">
@@ -59,7 +59,7 @@
       </Field>
       <input class="hp" name="company" bind:value={hp} tabindex="-1" autocomplete="off" aria-hidden="true" />
       <div class="actions">
-        <button class="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Apply'}</button>
+        <button class="ink" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Apply'}</button>
         {#if error}<p class="error" role="alert">{error}</p>{/if}
       </div>
     </form>
@@ -67,47 +67,29 @@
 </div>
 
 <style>
-  /* the same form as /events/…/register */
   .apply { display: grid; gap: var(--s5); }
   .lede { max-width: 30ch; }
-  .details { margin-top: var(--s3); color: var(--muted); }
+  .details { margin-top: var(--s3); color: var(--faint); }
   form :global(.field:first-child) { padding-top: 0; }
-  input { width: 100%; max-width: 560px; padding: 10px 0 12px; border: 0; border-bottom: 1px solid var(--hair); border-radius: 0; background: transparent; color: var(--fg); font: inherit; font-size: 21px; }
+  input { width: 100%; max-width: 560px; padding: 10px 0 12px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--fg); font: inherit; font-size: 21px; }
   input:focus { outline: none; border-color: var(--fg); }
-  input::placeholder { color: var(--muted); }
+  input::placeholder { color: var(--faint); }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  /* the years read as plain words; the chosen one is lit */
   .years { display: flex; flex-wrap: wrap; gap: 8px 24px; }
   .year {
     padding: 4px 0;
     background: none;
     border: 0;
-    color: var(--muted);
+    color: var(--faint);
     font: inherit;
     font-size: 21px;
     cursor: pointer;
     transition: color 0.15s ease;
   }
   .year:hover, .year.on { color: var(--fg); }
-  .year.on { text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 0.2em; }
+  .year.on { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.2em; }
+  .ink { font-size: 20px; }
   .actions { display: grid; justify-items: start; gap: var(--s3); padding-top: var(--s3); }
-  /* plain links and the submit button: underlined, brighter on hover */
-  .submit, .back {
-    padding: 0;
-    background: none;
-    border: 0;
-    color: var(--muted);
-    font: inherit;
-    font-size: 20px;
-    text-decoration: underline;
-    text-decoration-color: var(--dim);
-    text-underline-offset: 0.2em;
-    cursor: pointer;
-    transition: color 0.15s ease, text-decoration-color 0.15s ease;
-  }
-  .submit:hover, .back:hover { color: var(--fg); text-decoration-color: currentColor; }
-  .submit:disabled { opacity: 0.6; cursor: default; }
-  .error { color: var(--error); }
-  .back { justify-self: start; }
+  .error { color: var(--red); }
   @media (max-width: 899px) { .apply { gap: var(--s4); } }
 </style>

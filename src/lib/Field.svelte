@@ -26,7 +26,7 @@
   }
   .err {
     font-size: 18px;
-    color: var(--error);
+    color: var(--red);
   }
 
   @media (max-width: 899px) {

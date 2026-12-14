@@ -189,18 +189,18 @@
   header, .account, .filters, .result-meta, .pagination { display: flex; align-items: center; gap: 16px; }
   header { justify-content: space-between; margin-bottom: 36px; flex-wrap: wrap; }
   h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 500; letter-spacing: -0.04em; margin-top: 12px; }
-  .account, .result-meta, .pagination, label { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .account, .result-meta, .pagination, label { font-family: var(--mono); font-size: 12px; color: var(--faint); }
   .account { flex-wrap: wrap; }
-  button, input, select { font: inherit; color: var(--fg); border: 1px solid var(--hair); background: transparent; border-radius: 3px; padding: 10px 14px; }
+  button, input, select { font: inherit; color: var(--fg); border: 1px solid var(--line); background: transparent; border-radius: 3px; padding: 10px 14px; }
   button { cursor: pointer; font-family: var(--mono); font-size: 12px; }
   button:hover:not(:disabled), button.active { background: var(--fg); color: var(--bg); }
   button:disabled { opacity: 0.4; cursor: default; }
   button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
   .login { display: grid; justify-items: center; gap: 20px; text-align: center; }
   /* the site's highlighted link (a.ink in app.css), as a button */
-  .login .google { border: 0; border-radius: 0; padding: 0 0.18em; background: var(--wash); font-family: var(--sans); font-size: 21px; transition: none; }
+  .login .google { border: 0; border-radius: 0; padding: 0 0.18em; background: var(--fill); font-family: var(--sans); font-size: 21px; transition: none; }
   .login .google:is(:hover, :focus-visible):not(:disabled) { background: var(--fg); color: var(--bg); outline: 0; }
-  .error { border: 1px solid var(--error); color: var(--error); padding: 14px; margin-bottom: 20px; }
+  .error { border: 1px solid var(--red); color: var(--red); padding: 14px; margin-bottom: 20px; }
   .review { display: flex; gap: 8px; }
   .tabs { display: flex; gap: 8px; margin-bottom: 24px; }
   .filters { align-items: end; flex-wrap: wrap; margin-bottom: 24px; }
@@ -210,20 +210,20 @@
   option { background: var(--bg); }
   .result-meta { justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
   .speaker-question { min-width: 240px; max-width: 480px; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .table-wrap { overflow-x: auto; border: 1px solid var(--hair); border-radius: 3px; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 3px; }
   table { width: 100%; min-width: 1050px; border-collapse: collapse; font-size: 13px; text-align: left; }
-  th { color: var(--muted); font-family: var(--mono); font-size: 11px; font-weight: 400; white-space: nowrap; }
-  th, td { padding: 14px 16px; border-bottom: 1px solid var(--hair); }
+  th { color: var(--faint); font-family: var(--mono); font-size: 11px; font-weight: 400; white-space: nowrap; }
+  th, td { padding: 14px 16px; border-bottom: 1px solid var(--line); }
   th button { border: 0; padding: 0; color: inherit; font-size: inherit; }
   th button:hover:not(:disabled) { background: transparent; color: var(--fg); }
   td { vertical-align: top; max-width: 340px; overflow-wrap: anywhere; }
   td a { text-decoration: underline; text-underline-offset: 3px; }
   tr:last-child td { border-bottom: 0; }
-  small { display: block; color: var(--muted); font-size: 11px; margin-top: 6px; }
-  .date { white-space: nowrap; color: var(--muted); font-size: 12px; }
+  small { display: block; color: var(--faint); font-size: 11px; margin-top: 6px; }
+  .date { white-space: nowrap; color: var(--faint); font-size: 12px; }
   .answer { text-transform: capitalize; }
   .yes { color: var(--ok); }
-  .empty { padding: 40px; text-align: center; color: var(--muted); }
+  .empty { padding: 40px; text-align: center; color: var(--faint); }
   .pagination { justify-content: end; margin-top: 20px; }
   @media (max-width: 600px) { .result-meta { font-size: 10px; } .account { font-size: 11px; } th, td { padding: 12px; } }
 </style>

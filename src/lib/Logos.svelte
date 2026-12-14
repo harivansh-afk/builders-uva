@@ -44,7 +44,7 @@
     /* as wide as the footer row under it, never wider */
     contain: inline-size;
     overflow: hidden;
-    color: var(--muted);
+    color: var(--faint);
     mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
   }
   .track {

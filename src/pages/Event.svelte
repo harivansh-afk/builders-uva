@@ -6,7 +6,7 @@
 </script>
 
 <div class="event">
-  <a class="back" href="/events" aria-label="Back to events">←</a>
+  <a class="back" href="/events" aria-label="Back to events"><svg viewBox="0 0 3 5" aria-hidden="true"><circle cx="2.5" cy="0.5" r="0.36"/><circle cx="1.5" cy="1.5" r="0.36"/><circle cx="0.5" cy="2.5" r="0.36"/><circle cx="1.5" cy="3.5" r="0.36"/><circle cx="2.5" cy="4.5" r="0.36"/></svg> events</a>
 
   {#if e}
     <header>
@@ -55,13 +55,6 @@
 
 <style>
   .event { display: grid; gap: var(--s5); }
-  .back {
-    justify-self: start;
-    font-size: 20px;
-    color: var(--muted);
-    transition: color 0.15s ease;
-  }
-  .back:hover { color: var(--fg); }
 
   .name {
     font-size: var(--lede);
@@ -69,11 +62,7 @@
     line-height: 1.15;
     letter-spacing: -0.012em;
   }
-  .meta {
-    margin-top: 14px;
-    font-size: 20px;
-    color: var(--muted);
-  }
+  .meta { margin-top: 14px; }
 
   .action { display: inline-block; margin-top: 16px; font-size: 20px; }
 
@@ -82,9 +71,9 @@
   .recap { display: grid; gap: var(--s4); max-width: 62ch; }
   .recap section { display: grid; gap: 18px; }
   .recap h3, .body h2 { font-size: 27px; font-weight: 400; }
-  .recap p { font-size: 22px; line-height: 1.6; }
+  .recap p { font-size: 22px; line-height: 1.55; color: var(--muted); }
   .transcript { display: grid; gap: 18px; max-width: 62ch; }
-  .transcript p { font-size: 22px; line-height: 1.6; }
+  .transcript p { font-size: 22px; line-height: 1.55; color: var(--muted); }
 
   @media (max-width: 599px) {
     .event { gap: 36px; }

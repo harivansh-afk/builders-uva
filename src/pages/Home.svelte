@@ -64,7 +64,7 @@
     width: min(100% - 2 * var(--gutter), 40ch);
     font-size: clamp(22px, 1.82vw, 27px);
     letter-spacing: -0.005em;
-    color: var(--soft);
+    color: var(--muted);
     text-align: center;
     text-wrap: balance;
   }
