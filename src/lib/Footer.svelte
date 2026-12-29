@@ -1,15 +1,18 @@
 <script>
   import Logos from './Logos.svelte'
+  import { route } from './router.svelte.js'
   let { logos = false } = $props()
   const year = new Date().getFullYear()
+  const onEvents = $derived(route.path === '/events' || route.path.startsWith('/events/'))
+  const onApply = $derived(['/apply', '/interest', '/join'].includes(route.path))
 </script>
 
 <footer class="foot">
   <div class="col">
     {#if logos}<Logos />{/if}
     <nav class="links" aria-label="Site">
-      <a href="/events">Events</a>
-      <a href="/apply">Apply</a>
+      <a href="/events" class:active={onEvents} aria-current={onEvents ? 'page' : undefined}>Events</a>
+      <a href="/apply" class:active={onApply} aria-current={onApply ? 'page' : undefined}>Apply</a>
       <span class="copy">© {year} Builders</span>
       <span class="social">
         <a href="https://www.linkedin.com/school/uva-builders/" aria-label="LinkedIn">
@@ -62,5 +65,5 @@
     .links { gap: 10px 16px; }
   }
   @container (max-width: 339px) { .copy { display: none; } }
-  a:is(:hover, :focus-visible) { color: var(--fg); }
+  .links a.active, a:is(:hover, :focus-visible) { color: var(--fg); }
 </style>
